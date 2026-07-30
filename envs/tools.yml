@@ -1,0 +1,26 @@
+name: bola-tools
+
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  # ── Bioinformatics tools ──────────────────────────────────────────
+  - mafft
+  - trimal
+  - blast
+  - seqkit
+  - fastqc
+
+  # ── Python ─────────────────────────────────────────────────────────
+  - python=3.10
+  - biopython
+  - pandas
+  - numpy
+  - scipy
+  - statsmodels
+  - pip
+
+  # ── Install via pip  ──────
+  - pip:
+      - multiqc

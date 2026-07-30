@@ -1,0 +1,210 @@
+sample_id,Breed,Age,Sex,status
+1,Ankole,4,Female,negative
+2,Friesian cross,3,Female,positive
+3,Friesian cross,1.6,Female,negative
+4,Friesian,3,Female,negative
+5,Friesian,3.6,Female,negative
+6,Friesian,2,Female,positive
+7,Friesian cross,3.5,Female,positive
+8,Friesian cross,3.5,Female,negative
+9,Friesian,2.8,Female,negative
+10,Friesian cross,3.5,Female,positive
+11,Friesian,2.2,Female,positive
+12,Friesian,3.2,Female,negative
+13,Friesian,2,Female,negative
+14,Friesian,3,Female,positive
+15,Friesian,2.7,Female,positive
+16,Friesian,2.4,Female,negative
+17,Ankole,4.5,Female,negative
+18,Ankole,4,Female,positive
+19,Zebu,3.5,Female,positive
+21,Friesian,3,Female,positive
+22,Friesian,2.8,Female,negative
+23,Friesian,3,Female,positive
+24,Friesian,3.5,Female,positive
+25,Friesian,2.5,Female,negative
+26,Friesian,2.4,Female,positive
+27,Ankole,3,Female,positive
+28,Friesian cross,2.4,Female,negative
+29,Ankole,4,Female,negative
+30,Friesian cross,3,Female,negative
+31,Friesian,3.5,Female,negative
+32,Friesian,2.5,Female,negative
+34,Friesian,2.4,Female,negative
+35,Friesian,3,Female,negative
+36,Friesian,2.5,Female,negative
+37,Ankole,2.5,Female,negative
+38,Friesian,3,Female,positive
+39,Friesian,3.4,Female,positive
+40,Ankole,3.7,Female,negative
+41,Friesian,3.5,Female,positive
+42,Friesian cross,2,Female,negative
+43,Friesian,3,Female,positive
+44,Friesian,3,Female,negative
+45,Ankole,3.5,Female,positive
+46,Friesian,2.5,Female,negative
+47,Friesian,3,Female,positive
+48,Friesian cross,3,Female,positive
+49,Friesian,3.5,Female,negative
+50,Friesian,2.5,Female,negative
+52,Friesian,3.5,Female,positive
+53,Ankole,2.5,Female,negative
+54,Friesian,3,Female,negative
+55,Friesian,3.5,Female,negative
+56,Friesian cross,2,Female,negative
+57,Ankole,2.5,Female,negative
+58,Friesian cross,2.5,Female,negative
+59,Friesian,3,Female,negative
+60,Friesian cross,2.5,Female,positive
+61,Ankole,3.5,Female,negative
+62,Friesian,2.5,Female,negative
+63,Friesian,3,Female,negative
+64,Friesian,2.2,Female,negative
+65,Friesian,2.5,Female,negative
+66,Friesian,2.4,Female,negative
+67,Friesian,2.3,Female,negative
+68,Friesian cross,3,Female,negative
+69,Ankole,4,Female,negative
+70,Friesian,3,Female,negative
+71,Ankole,3.5,Female,negative
+72,Friesian,3.5,Female,negative
+73,Friesian cross,3.5,Female,negative
+74,Zebu,3.5,Female,negative
+75,Friesian,3,Female,negative
+76,Ankole,4.5,Female,negative
+77,Friesian,3.5,Female,positive
+78,Friesian,3.5,Female,positive
+79,Friesian,2,Female,positive
+80,Friesian,3,Female,negative
+81,Ankole,4,Female,positive
+82,Friesian cross,2.5,Female,negative
+83,Ankole,3,Female,negative
+84,Friesian,2.5,Female,positive
+85,Friesian,2.5,Female,positive
+86,Friesian cross,3,Female,negative
+87,Friesian cross,3.5,Female,negative
+88,Friesian,2,Female,positive
+89,Friesian,4,Female,negative
+90,Friesian,3,Female,negative
+91,Friesian,2.5,Female,negative
+92,Zebu,4,Female,negative
+93,Friesian,3.5,Female,positive
+94,Friesian,3.5,Female,positive
+95,Friesian cross,3,Female,positive
+96,Friesian,2.3,Female,positive
+97,Friesian,3,Female,negative
+98,Friesian cross,2,Female,negative
+99,Friesian,2.5,Female,negative
+100,Friesian cross,3,Female,negative
+101,Friesian,3,Female,negative
+102,Friesian cross,4,Female,positive
+103,Friesian cross,2,Female,negative
+104,Friesian,3,Female,positive
+105,Friesian,2.4,Female,negative
+106,Friesian cross,3.5,Female,negative
+107,Friesian cross,3,Female,positive
+108,Friesian cross,3,Female,negative
+109,Friesian cross,3,Female,positive
+110,Friesian cross,3.5,Female,negative
+111,Friesian cross,3,Female,negative
+112,Friesian cross,3,Female,positive
+113,Friesian,2.3,Female,negative
+114,Friesian cross,3,Female,positive
+115,Friesian cross,2.5,Female,positive
+116,Friesian,2.5,Female,positive
+117,Friesian cross,2.5,Female,negative
+118,Friesian,2.1,Female,negative
+119,Friesian cross,2.5,Female,negative
+120,Friesian cross,2.5,Female,negative
+121,Ankole,6,Female,positive
+122,Ankole,4,Female,negative
+123,Ankole,6,Female,negative
+124,Ankole,6,Female,negative
+125,Ankole,5,Female,positive
+126,Ankole,5,Female,negative
+127,Ankole,5,Female,negative
+128,Ankole,8,Female,negative
+129,Ankole,3.5,Female,positive
+130,Ankole,10,Female,positive
+131,Ankole,3,Female,negative
+132,Ankole,8,Female,negative
+133,Ankole,3,Female,negative
+134,Ankole,2,Female,negative
+135,Ankole,5,Female,positive
+136,Ankole,3,Female,negative
+137,Ankole,7,Female,positive
+138,Ankole,10,Female,negative
+139,Ankole,5,Female,positive
+140,Ankole,12,Female,positive
+141,Ankole,2,Female,positive
+142,Ankole,5,Female,positive
+143,Ankole,8,Female,negative
+144,Ankole,10,Female,negative
+145,Ankole,6,Female,negative
+146,Ankole,4,Female,positive
+147,Ankole,3,Female,negative
+148,Ankole,7,Female,negative
+149,Ankole,7,Female,positive
+150,Ankole,2.5,Female,positive
+151,Ankole,2,Female,negative
+152,Ankole,8,Female,positive
+154,Ankole,10,Female,negative
+155,Ankole,2,Female,positive
+156,Ankole,5,Female,positive
+157,Ankole,8,Female,positive
+158,Ankole,6,Female,positive
+159,Ankole,7,Female,negative
+160,Ankole,3,Female,negative
+161,Ankole,3.5,Female,positive
+162,Ankole,4,Female,negative
+163,Friesian cross,3.5,Female,positive
+164,Friesian cross,3,Female,negative
+165,Friesian cross,3,Female,positive
+166,Friesian cross,3,Female,negative
+167,Friesian cross,2.1,Female,positive
+168,Friesian cross,2,Female,negative
+170,Zebu,2.5,Female,negative
+171,Ankole,2.5,Female,positive
+172,Friesian,2.8,Female,negative
+173,Friesian cross,3,Female,positive
+174,Ankole,5,Female,positive
+175,Ankole,3,Female,negative
+176,Friesian,3,Female,positive
+177,Friesian,2.5,Female,positive
+178,Friesian,3.5,Female,negative
+179,Friesian cross,3.5,Female,negative
+180,Ankole,4.5,Female,negative
+181,Ankole,4,Female,negative
+182,Ankole,2.8,Female,negative
+183,Friesian,3,Female,negative
+184,Friesian cross,3.5,Female,positive
+185,Friesian cross,3.5,Female,negative
+186,Friesian cross,5,Female,positive
+187,Friesian cross,3.5,Female,positive
+188,Friesian cross,2.5,Female,negative
+189,Friesian cross,2,Female,negative
+190,Friesian cross,2,Female,negative
+192,Friesian cross,2.8,Female,negative
+193,Friesian cross,3,Female,positive
+194,Ankole,3,Female,positive
+195,Friesian cross,2.5,Female,positive
+197,Ankole,3.5,Female,positive
+198,Ankole,3.5,Female,positive
+199,Ankole,5,Female,positive
+200,Friesian cross,3,Female,negative
+201,Ankole,4,Female,negative
+202,Ankole,8,Female,positive
+203,Ankole,3,Female,positive
+204,Friesian,3,Female,negative
+205,Ankole,5,Female,positive
+206,Friesian,3,Female,negative
+207,Ankole,5,Female,negative
+208,Ankole,4,Female,negative
+209,Friesian,3.7,Female,negative
+210,Ankole,3,Female,negative
+211,Ankole,4,Female,positive
+213,Ankole,5,Female,negative
+214,Friesian cross,2.5,Female,negative
+216,Friesian,2.5,Female,negative
+217,Friesian,2.1,Female,negative
+218,Friesian cross,2.5,Female,negative
