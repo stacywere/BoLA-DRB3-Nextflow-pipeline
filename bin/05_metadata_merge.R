@@ -2,8 +2,7 @@
 # 05_metadata_merge.R
 #
 # Purpose : Merge the QC'd genotype matrix with sample metadata. Every
-#           later analysis script reads genotype_metadata.rds — no
-#           script downstream of this one should join metadata again.
+#           later analysis script reads genotype_metadata.rds 
 # Inputs  : args[1] = genotype_matrix_qc.rds (from 03_snp_qc.R)
 #           args[2] = metadata file (.txt or metadata_filtered.csv)
 # Output  : args[3] = genotype_metadata.rds

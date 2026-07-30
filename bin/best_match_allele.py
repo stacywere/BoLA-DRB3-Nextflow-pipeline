@@ -2,52 +2,35 @@
 """
 04_bola_drb3_best_match_assignment.py
 ======================================
-Ungaps your aligned sequences, BLASTs each against a reference database of
+Ungaps aligned sequences, BLASTs each against a reference database of
 named BoLA-DRB3 alleles, and reports the best-matching reference allele for
 each sample's consensus sequence. Also tabulates best-match frequencies and
 compares MAP-positive vs MAP-negative.
 
-IMPORTANT INTERPRETATION NOTE
+IMPORTANT INTERPRETATION 
 ------------------------------
 This script performs BLAST-based best-reference matching of a (likely
 diploid) consensus sequence. It does NOT perform true allele calling.
 
-A diploid animal can carry two BoLA-DRB3 alleles (e.g. DRB3*001:01 and
-DRB3*012:01). A Sanger consensus built from both haplotypes will contain
-IUPAC ambiguity codes at heterozygous sites, and BLAST will report the
-single reference sequence the consensus is most similar to overall. That
-is NOT the same as saying the animal is homozygous for that allele, and it
-is not the same as resolving both alleles present.
-
-Correct framing for your thesis/methods section:
-    "BLAST-based best-reference matching of BoLA-DRB3 exon 2 consensus
-    sequences against the IPD-MHC BoLA-DRB3 reference panel."
-
-Framing to avoid:
-    "BoLA-DRB3 allele assignment" / "allele frequencies" as if these were
-    resolved, phased alleles.
-
 True allele/haplotype resolution requires phasing heterozygous sites
 (e.g. with PHASE or a comparable haplotype-reconstruction tool) before
 BLAST, or generating candidate haplotypes from IUPAC ambiguity codes and
-BLASTing each candidate separately. This script does not do that; treat
-its output as exploratory best-match characterization, and discuss
-haplotype resolution as a limitation / future improvement.
+BLASTing each candidate separately. This script does not do that... treat
+output as exploratory best-match characterization.
 
 REQUIREMENTS
 ------------
 1. NCBI BLAST+ installed (`makeblastdb`, `blastn` on PATH).
    Install with:  sudo apt-get install -y ncbi-blast+
-2. A reference FASTA of named BoLA-DRB3 alleles, e.g. exon 2 sequences
+2. A reference FASTA of named BoLA-DRB3 alleles
    pulled from the IPD-MHC database (https://www.ebi.ac.uk/ipd/mhc/group/BoLA/)
    or ImMunoGeneT / published allele panels. Each record's header/ID must be
-   the allele name, e.g.:
+   the allele name, e.g:
        >BoLA-DRB3*01:01
        ATGGCTGCAG...
        >BoLA-DRB3*02:01
        ...
-   Document in your methods: IPD-MHC release/version, number of reference
-   alleles used, and the region covered (e.g. "exon 2 only").
+
 
 USAGE
 -----
@@ -273,7 +256,7 @@ def main():
         pd.DataFrame(columns=assign_cols).rename_axis("sample_id")
     assign_df.to_csv(os.path.join(args.outdir, "best_match_reference_assignment.csv"))
 
-    # Diagnostic: report counts at this stage BEFORE the metadata merge, so
+    # Report counts at this stage BEFORE the metadata merge, so
     # any drop in sample numbers is clearly traceable to BLAST filtering
     # (identity / coverage thresholds) rather than mistaken for an ID
     # mismatch between the FASTA and the metadata file.

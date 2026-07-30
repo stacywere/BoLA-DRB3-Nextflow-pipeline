@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fast_multi_qc.sh — run FastQC on all FASTQ reads, then summarize with MultiQC.
+# fast_multi_qc.sh. Run FastQC on all FASTQ reads, then summarize with MultiQC.
 #
 # Usage:
 #   fast_multi_qc.sh <fastq_dir> <fastqc_out_dir> <multiqc_out_dir> [report_name]

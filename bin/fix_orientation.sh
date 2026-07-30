@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fix_orientation.sh — reverse-complement any trimmed FASTA that BLASTed to
+# fix_orientation.sh. Reverse-complement any trimmed FASTA that BLASTed to
 # the minus strand, based on orientation_check.sh's results table.
 #
 # Usage:

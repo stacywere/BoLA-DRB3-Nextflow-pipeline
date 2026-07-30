@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # 09_breed_statistics.R
 #
-# Purpose : All breed-related analysis in one place — breed x infection
+# Purpose : All breed-related analysis in one place... breed x infection
 #           status table, chi-square test, expected counts, Fisher's
 #           exact test.
 # Inputs  : args[1] = metadata_filtered.csv (sample_id, status, Breed, ...)

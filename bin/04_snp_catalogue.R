@@ -1,9 +1,9 @@
 #!/usr/bin/env Rscript
 # 04_snp_catalogue.R
 #
-# Purpose : Build the descriptive SNP catalogue — one row per candidate
+# Purpose : Build the descriptive SNP catalogue. One row per candidate
 #           site with alleles observed, counts, MAF, missingness, MAC,
-#           ambiguity count, and retained y/n. Purely descriptive, no
+#           ambiguity count, and retained name Purely descriptive, no
 #           statistical testing here.
 # Inputs  : args[1] = genotype_matrix_qc.rds (from 03_snp_qc.R)
 #           args[2] = site_qc.csv            (from 03_snp_qc.R)

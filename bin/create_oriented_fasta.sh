@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# create_oriented_fasta.sh — concatenate all orientation-corrected FASTAs
+# create_oriented_fasta.sh. Concatenate all orientation-corrected FASTAs
 # into a single multi-FASTA file.
 #
 # Usage:

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# orientation_check.sh — BLAST each trimmed FASTA against the reference
+# orientation_check.sh. BLAST each trimmed FASTA against the reference
 # allele database to determine its strand orientation.
 #
 # Usage:
@@ -36,10 +36,7 @@ empty="$OUTDIR/empty_sequences.txt"
 : > "$empty"
 echo -e "sample\tsseqid\tsstrand\tpident\tlength\tqstart\tqend\tsstart\tsend" >> "$results"
 
-# Known benign blastn warning we deliberately trigger by using
-# -max_target_seqs 1 (we only want the single top hit per sample).
-# Filtered out of stderr so it doesn't drown out real problems; any other
-# stderr content is still surfaced with the sample name attached.
+
 BENIGN_WARNING="Examining 5 or more matches is recommended"
 
 n_total=0

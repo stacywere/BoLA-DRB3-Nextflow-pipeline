@@ -2,14 +2,7 @@
 # helpers.R
 #
 # Shared functions used across every script in the pipeline.
-# Every other script sources this file at the top, e.g.:
-#
-#   source(file.path(get_script_dir(), "helpers.R"))
-#
-# where get_script_dir() (defined below) resolves the directory the
-# currently-running script lives in, so this works whether the pipeline
-# is run from the project root, from scripts/, or staged into a Nextflow
-# work directory.
+# Every other script sources this file at the top
 
 suppressPackageStartupMessages({
   library(Biostrings)
@@ -58,9 +51,7 @@ decode_iupac <- function(base) {
 #   metadata.txt            -> no header, tab-delimited: individual, infection_status
 #   metadata_filtered.csv   -> header, comma-delimited: sample_id, status, Breed, ...
 #
-# NOTE: per the reorganization plan, prefer standardizing the whole
-# pipeline on metadata_filtered.csv going forward; both are supported
-# here only so existing scripts keep working during the transition.
+
 load_metadata <- function(file) {
   if (grepl("\\.csv$", file, ignore.case = TRUE)) {
     df <- read.csv(file, stringsAsFactors = FALSE)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# makeblastdb.sh — build a nucleotide BLAST database from the cleaned
+# makeblastdb.sh. Build a nucleotide BLAST database from the cleaned
 # reference allele FASTA, with clearer error reporting than raw makeblastdb.
 #
 # Usage:

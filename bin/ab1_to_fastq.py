@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ab1_to_fastq.py — extract reads from AB1 chromatograms.
 
-Read ID = filename stem (e.g. '1', '2', '3'). Writes one FASTQ per read
+Read ID = filename stem (e.g '1', '2', '3'). Writes one FASTQ per read
 into --fastq-dir, plus combined FASTQ/FASTA files.
 
 Usage:

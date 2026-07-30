@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # 10_visualizations.R
 #
-# Purpose : Plots only — no calculations. Reads the CSVs produced by
+# Purpose : Plots only. No calculations. Reads the CSVs produced by
 #           earlier scripts and renders figures from them.
 # Inputs  : args[1] = snp_catalogue.csv               (from 04)
 #           args[2] = fisher_infection_vs_allele.csv  (from 08)
@@ -10,10 +10,7 @@
 #                   coverage.png, missingness.png
 #
 # NOTE: coverage/missingness are plotted per *variable site* (from the
-# SNP catalogue), not per raw alignment column. If a whole-alignment
-# coverage/missingness plot is needed, add that computation to
-# 01_variable_sites.R as an additional output rather than re-reading
-# the alignment here — this script only plots.
+# SNP catalogue), not per raw alignment column. 
 #
 # Usage:
 #   Rscript 10_visualizations.R snp_catalogue.csv \

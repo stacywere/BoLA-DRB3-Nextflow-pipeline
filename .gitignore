@@ -4,7 +4,7 @@ work/
 .nextflow.log*
 .nextflow.pid
 
-# Results (regenerate via pipeline, don't version)
+# Results 
 results/
 
 # Conda environments (rebuilt from envs/*.yml)
@@ -22,11 +22,8 @@ __pycache__/
 # Raw sequencing data
 data/raw_sequences/
 
-# Nextflow outputs
-results/
 
 # Nextflow temporary files
-work/
 .nextflow*
 
 # Nextflow conda environments

@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
 # 03_snp_qc.R
 #
-# Purpose : Site-level quality filtering — missingness, minor allele count
+# Purpose : Site-level quality filtering... missingness, minor allele count
 #           (MAC), coverage. Sites failing either threshold are dropped.
 # Input   : args[1] = genotype_matrix.rds (from 02_genotype_matrix.R)
 # Outputs : args[2] = genotype_matrix_qc.csv
@@ -65,9 +65,7 @@ dir.create(dirname(site_qc_out), recursive = TRUE, showWarnings = FALSE)
 saveRDS(geno_qc, out_rds)
 write.csv(geno_qc, out_csv, row.names = FALSE)
 
-# alleles_all is a list-column (needed only transiently for MAC) — drop it
-# before writing to CSV; 04_snp_catalogue.R recomputes allele detail itself
-# from genotype_matrix_qc.rds so nothing is lost.
+
 write.csv(site_qc %>% select(-alleles_all), site_qc_out, row.names = FALSE)
 
 log_step("Output:", out_csv, "/", out_rds, "/", site_qc_out)

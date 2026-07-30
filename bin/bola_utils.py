@@ -7,7 +7,7 @@ helper functions used by bola_drb3_allele_assignment.py
 
 Expected inputs
 ---------------
-1. Alignment FASTA (aligned, same length for every sequence), e.g.:
+1. Alignment FASTA (aligned, same length for every sequence), e.g
        >Sample01
        ATG-CTGATCG...
        >Sample02

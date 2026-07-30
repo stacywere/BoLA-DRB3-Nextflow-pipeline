@@ -2,7 +2,7 @@
 # 07_genotype_frequency.R
 #
 # Purpose : Overall and infection-status-stratified genotype frequencies
-#           (genotype = sorted allele pair, e.g. "A/G"). Frequencies only.
+#           (genotype = sorted allele pair, e.g "A/G"). Frequencies only.
 # Input   : args[1] = genotype_metadata.rds (from 05_metadata_merge.R)
 # Outputs : args[2] = genotype_frequencies.csv
 #           args[3] = genotype_freq_by_infection.csv

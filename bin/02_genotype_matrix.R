@@ -3,13 +3,13 @@
 #
 # Purpose : Subset the alignment to variable sites and decode IUPAC calls
 #           into a per-individual genotype matrix (allele pairs _a1/_a2).
-#           No QC filtering happens here — that's 03_snp_qc.R's job.
+#           No QC filtering happens here (happens in 03_snp_qc.R).
 # Inputs  : args[1] = aligned FASTA
 #           args[2] = variable_positions.csv (from 01_variable_sites.R)
 # Outputs : args[3] = genotype_matrix.csv
 #           args[4] = genotype_matrix.rds
 #           args[5] = snp_matrix_raw.rds   (raw IUPAC calls at variable
-#                     sites only — kept so 04_snp_catalogue.R can compute
+#                     sites only. Kept so 04_snp_catalogue.R can compute
 #                     ambiguity counts without re-reading the alignment)
 #
 # Usage:

@@ -2,7 +2,7 @@
 # 06_allele_frequency.R
 #
 # Purpose : Overall and infection-status-stratified allele frequencies.
-#           Frequencies only — no statistical testing here (see 08).
+#           Frequencies only.
 # Input   : args[1] = genotype_metadata.rds (from 05_metadata_merge.R)
 # Outputs : args[2] = allele_frequencies.csv
 #           args[3] = allele_freq_by_infection.csv

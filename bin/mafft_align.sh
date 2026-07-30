@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# mafft_align.sh — align with MAFFT, trim gappy columns with trimAl, and
+# mafft_align.sh. align with MAFFT, trim gappy columns with trimAl, and
 # emit the retained-sequence ID list used by the downstream R scripts.
 #
 # Usage:
