@@ -32,3 +32,9 @@ envs/mamba*
 # IDE/system files
 .vscode/
 *.log
+
+.Rhistory
+*.Rhistory
+*:Zone.Identifier
+work/
+.nextflow/

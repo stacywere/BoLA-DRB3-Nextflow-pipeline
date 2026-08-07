@@ -3,18 +3,18 @@
 #
 # Purpose : Plots only. No calculations. Reads the CSVs produced by
 #           earlier scripts and renders figures from them.
-# Inputs  : args[1] = snp_catalogue.csv               (from 04)
-#           args[2] = fisher_infection_vs_allele.csv  (from 08)
+# Inputs  : args[1] = snp_catalogue.csv                    (from 04)
+#           args[2] = fisher_infection_vs_nucleotide.csv   (from 08)
 # Outputs : args[3] = output directory for plots (created if missing)
-#           Writes: maf_distribution.png, manhattan_retained.png,
-#                   coverage.png, missingness.png
+#           Writes: minor_nucleotide_freq_distribution.png,
+#                   manhattan_retained.png, coverage.png, missingness.png
 #
 # NOTE: coverage/missingness are plotted per *variable site* (from the
-# SNP catalogue), not per raw alignment column. 
+# SNP catalogue), not per raw alignment column.
 #
 # Usage:
 #   Rscript 10_visualizations.R snp_catalogue.csv \
-#       fisher_infection_vs_allele.csv results/plots/
+#       fisher_infection_vs_nucleotide.csv results/plots/
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -23,7 +23,7 @@ suppressPackageStartupMessages({
 source(file.path(dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)))), "helpers.R"))
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) < 3) stop("Usage: Rscript 10_visualizations.R <snp_catalogue.csv> <fisher_infection_vs_allele.csv> <out_dir>")
+if (length(args) < 3) stop("Usage: Rscript 10_visualizations.R <snp_catalogue.csv> <fisher_infection_vs_nucleotide.csv> <out_dir>")
 
 catalogue_file <- args[1]
 fisher_file    <- args[2]
@@ -34,13 +34,15 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 snp_catalogue <- read.csv(catalogue_file)
 fisher_res    <- read.csv(fisher_file)
 
-# ── MAF distribution (retained sites only)
-p_maf <- ggplot(snp_catalogue %>% filter(retained), aes(x = maf)) +
+# ── Minor nucleotide frequency distribution (retained sites only).
+# This is the rarer-state frequency computed on single consensus calls
+# (see 04_snp_catalogue.R), not a diploid minor allele frequency.
+p_mnf <- ggplot(snp_catalogue %>% filter(retained), aes(x = minor_nucleotide_freq)) +
   geom_histogram(binwidth = 0.02, colour = "black") +
-  labs(title = "Distribution of Minor Allele Frequencies",
-       x = "Minor allele frequency", y = "Number of SNPs") +
+  labs(title = "Distribution of Minor Nucleotide-State Frequencies",
+       x = "Minor nucleotide-state frequency", y = "Number of SNPs") +
   plot_theme()
-ggsave(file.path(out_dir, "maf_distribution.png"), p_maf, width = 6, height = 4, dpi = 300)
+ggsave(file.path(out_dir, "minor_nucleotide_freq_distribution.png"), p_mnf, width = 6, height = 4, dpi = 300)
 
 # ── Manhattan-style plot of association p-values, coloured by retained status
 plot_df <- fisher_res %>%
@@ -57,10 +59,10 @@ p_manhattan <- ggplot(plot_df, aes(position, logP, colour = retained)) +
 ggsave(file.path(out_dir, "manhattan_retained.png"), p_manhattan, width = 8, height = 5, dpi = 300)
 
 # ── Coverage by (variable) position
-p_coverage <- ggplot(snp_catalogue, aes(x = position, y = total_alleles_typed)) +
+p_coverage <- ggplot(snp_catalogue, aes(x = position, y = samples_typed)) +
   geom_line() +
   geom_point() +
-  labs(x = "Alignment position", y = "Alleles typed (coverage)") +
+  labs(x = "Alignment position", y = "Samples typed (coverage)") +
   plot_theme()
 ggsave(file.path(out_dir, "coverage.png"), p_coverage, width = 8, height = 4, dpi = 300)
 

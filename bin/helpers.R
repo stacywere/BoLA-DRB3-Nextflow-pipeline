@@ -2,7 +2,9 @@
 # helpers.R
 #
 # Shared functions used across every script in the pipeline.
-# Every other script sources this file at the top
+# Every other script sources this file at the top.
+#
+
 
 suppressPackageStartupMessages({
   library(Biostrings)
@@ -20,27 +22,27 @@ get_script_dir <- function() {
   "."
 }
 
-# ── IUPAC ambiguity / gap codes shared by QC and decoding logic
-HET_CODES <- c("R", "Y", "S", "W", "K", "M")   # 2-base heterozygous codes
+# ── IUPAC ambiguity / gap codes shared by QC and consensus-resolution logic
+HET_CODES <- c("R", "Y", "S", "W", "K", "M")   # 2-base ambiguity codes
 GAP_CODES <- c("-", "N", ".")                  # treated as missing
 
-# ── Decode a single IUPAC base call into its two constituent alleles.
-# Homozygous ACGT -> c(base, base). Heterozygous 2-base codes -> the pair.
-# Gaps, N, and 3-base ambiguity codes (B/D/H/V) -> c(NA, NA).
-iupac_map <- as.list(IUPAC_CODE_MAP)
-
-decode_iupac <- function(base) {
+# ── Resolve a single IUPAC base call to ONE consensus nucleotide.
+# Unambiguous ACGT -> the base itself. Gaps, N, and any ambiguity code
+# (2-base HET_CODES or 3-base B/D/H/V) -> NA, because this project's
+# retained dataset is unphased Sanger consensus data: there is no
+# second allele to report, and a residual ambiguity code at this stage
+# should be treated as an unresolved (missing) call rather than
+# silently split into two alleles.
+resolve_consensus_base <- function(base) {
   if (is.na(base) || base %in% GAP_CODES) {
-    return(c(NA_character_, NA_character_))
+    return(NA_character_)
   }
   if (base %in% c("A", "C", "G", "T")) {
-    return(c(base, base))
+    return(base)
   }
-  alleles <- iupac_map[[base]]
-  if (!is.null(alleles) && nchar(alleles) == 2) {
-    return(c(substr(alleles, 1, 1), substr(alleles, 2, 2)))
-  }
-  c(NA_character_, NA_character_)
+  # Any remaining IUPAC ambiguity code (heterozygous 2-base code or a
+  # 3-base code) cannot be represented as a single consensus nucleotide.
+  NA_character_
 }
 
 # ── Load metadata from either source format used in this project and

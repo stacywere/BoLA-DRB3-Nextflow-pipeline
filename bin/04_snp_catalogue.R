@@ -1,17 +1,20 @@
 #!/usr/bin/env Rscript
 # 04_snp_catalogue.R
 #
-# Purpose : Build the descriptive SNP catalogue. One row per candidate
-#           site with alleles observed, counts, MAF, missingness, MAC,
-#           ambiguity count, and retained name Purely descriptive, no
-#           statistical testing here.
-# Inputs  : args[1] = genotype_matrix_qc.rds (from 03_snp_qc.R)
-#           args[2] = site_qc.csv            (from 03_snp_qc.R)
-#           args[3] = snp_matrix_raw.rds     (from 02_genotype_matrix.R)
+# Purpose : Build the descriptive consensus-nucleotide catalogue. One row
+#           per candidate site with A/C/G/T counts, missingness, minor
+#           nucleotide count (MNC), minor nucleotide frequency (MNF, the
+#           rarer-state analogue of MAF but computed on single consensus
+#           calls, not doubled allele counts), residual ambiguity-code
+#           count (diagnostic only), and retained status. Purely
+#           descriptive, no statistical testing here.
+# Inputs  : args[1] = consensus_matrix_qc.rds (from 03_snp_qc.R)
+#           args[2] = site_qc.csv              (from 03_snp_qc.R)
+#           args[3] = snp_matrix_raw.rds       (from 02_consensus_matrix.R)
 # Output  : args[4] = snp_catalogue.csv
 #
 # Usage:
-#   Rscript 04_snp_catalogue.R genotype_matrix_qc.rds site_qc.csv \
+#   Rscript 04_snp_catalogue.R consensus_matrix_qc.rds site_qc.csv \
 #       snp_matrix_raw.rds snp_catalogue.csv
 
 suppressPackageStartupMessages({
@@ -22,55 +25,53 @@ suppressPackageStartupMessages({
 source(file.path(dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)))), "helpers.R"))
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) < 4) stop("Usage: Rscript 04_snp_catalogue.R <geno_qc.rds> <site_qc.csv> <snp_mat_raw.rds> <out_csv>")
+if (length(args) < 4) stop("Usage: Rscript 04_snp_catalogue.R <consensus_qc.rds> <site_qc.csv> <snp_mat_raw.rds> <out_csv>")
 
-geno_qc_rds  <- args[1]
-site_qc_file <- args[2]
-snp_mat_file <- args[3]
-out_csv      <- args[4]
+consensus_qc_rds <- args[1]
+site_qc_file     <- args[2]
+snp_mat_file     <- args[3]
+out_csv          <- args[4]
 
-geno_qc <- readRDS(geno_qc_rds)
-site_qc <- read.csv(site_qc_file, stringsAsFactors = FALSE)
-snp_mat <- readRDS(snp_mat_file)
+consensus_qc <- readRDS(consensus_qc_rds)
+site_qc      <- read.csv(site_qc_file, stringsAsFactors = FALSE)
+snp_mat      <- readRDS(snp_mat_file)
 
-# ── Allele-level summary for each site, computed from the QC'd genotype matrix
-allele_summary <- map_dfr(site_qc$site, function(s) {
-  cols_present <- all(paste0(s, c("_a1", "_a2")) %in% colnames(geno_qc))
-  if (!cols_present) {
-    return(tibble(site = s, alleles_observed = NA_character_,
-                  allele_counts = NA_character_, total_alleles_typed = 0L))
+NT_STATES <- c("A", "C", "G", "T")
+
+# ── Nucleotide-count summary for each site, computed from the QC'd
+# consensus matrix. Each individual contributes exactly ONE nucleotide.
+nucleotide_summary <- map_dfr(site_qc$site, function(s) {
+  if (!s %in% colnames(consensus_qc)) {
+    return(tibble(site = s, A = 0L, C = 0L, G = 0L, `T` = 0L, samples_typed = 0L))
   }
-  al <- c(geno_qc[[paste0(s, "_a1")]], geno_qc[[paste0(s, "_a2")]])
-  al <- al[!is.na(al)]
-  if (length(al) == 0) {
-    return(tibble(site = s, alleles_observed = NA_character_,
-                  allele_counts = NA_character_, total_alleles_typed = 0L))
-  }
-  tbl <- sort(table(al), decreasing = TRUE)
+  nt <- consensus_qc[[s]]
+  nt <- nt[!is.na(nt)]
+  counts <- setNames(as.integer(table(factor(nt, levels = NT_STATES))), NT_STATES)
   tibble(
     site = s,
-    alleles_observed = paste(sort(unique(al)), collapse = "/"),
-    allele_counts = paste(paste0(names(tbl), ":", as.integer(tbl)), collapse = ", "),
-    total_alleles_typed = length(al)
+    A = counts["A"], C = counts["C"], G = counts["G"], `T` = counts["T"],
+    samples_typed = length(nt)
   )
 })
 
-# ── Ambiguity (heterozygous IUPAC call) count per site, from the raw calls
+# ── Residual ambiguity-code count per site, from the raw (pre-resolution)
+# calls. This is a diagnostic only: these positions are treated as
+# missing in the consensus matrix, not as heterozygous genotypes.
 ambiguity_summary <- map_dfr(site_qc$site, function(s) {
-  if (!s %in% colnames(snp_mat)) return(tibble(site = s, ambiguity_count = NA_integer_))
-  tibble(site = s, ambiguity_count = sum(snp_mat[, s] %in% HET_CODES))
+  if (!s %in% colnames(snp_mat)) return(tibble(site = s, ambiguous_calls = NA_integer_))
+  tibble(site = s, ambiguous_calls = sum(snp_mat[, s] %in% HET_CODES))
 })
 
 snp_catalogue <- site_qc %>%
   mutate(position = as.integer(sub("^pos_", "", site))) %>%
-  left_join(allele_summary, by = "site") %>%
+  left_join(nucleotide_summary, by = "site") %>%
   left_join(ambiguity_summary, by = "site") %>%
   mutate(
-    maf = ifelse(total_alleles_typed > 0, mac / total_alleles_typed, NA_real_),
+    minor_nucleotide_freq = ifelse(samples_typed > 0, mnc / samples_typed, NA_real_),
     retained = keep
   ) %>%
-  select(position, alleles_observed, allele_counts, total_alleles_typed,
-         maf, n_missing, miss_rate, mac, ambiguity_count, retained) %>%
+  select(position, A, C, G, `T`, n_missing, samples_typed, miss_rate,
+         mnc, minor_nucleotide_freq, ambiguous_calls, retained) %>%
   arrange(position)
 
 dir.create(dirname(out_csv), recursive = TRUE, showWarnings = FALSE)

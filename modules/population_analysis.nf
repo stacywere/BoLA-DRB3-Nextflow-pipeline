@@ -1,6 +1,6 @@
 // modules/population_analysis.nf
-// Metadata merge -> allele/genotype frequencies -> association tests ->
-// breed statistics -> plots. Wraps scripts/R 05-10 (see bin/).
+// Metadata merge -> consensus nucleotide frequencies -> association
+// tests -> breed statistics -> plots. 
 
 process METADATA_MERGE {
     tag "metadata_merge"
@@ -12,47 +12,29 @@ process METADATA_MERGE {
     path metadata
 
     output:
-    path "genotype_metadata.rds", emit: geno_meta_rds
+    path "consensus_metadata.rds", emit: consensus_meta_rds
 
     script:
     """
-    05_metadata_merge.R ${qc_rds} ${metadata} genotype_metadata.rds
+    05_metadata_merge.R ${qc_rds} ${metadata} consensus_metadata.rds
     """
 }
 
-process ALLELE_FREQUENCY {
-    tag "allele_frequency"
+process NUCLEOTIDE_FREQUENCY {
+    tag "nucleotide_frequency"
     conda "${projectDir}/envs/r.yml"
     publishDir "${params.outdir}/population/frequencies", mode: 'copy'
 
     input:
-    path geno_meta_rds
+    path consensus_meta_rds
 
     output:
-    path "allele_frequencies.csv"
-    path "allele_freq_by_infection.csv"
+    path "nucleotide_frequencies.csv"
+    path "nucleotide_freq_by_infection.csv"
 
     script:
     """
-    06_allele_frequency.R ${geno_meta_rds} allele_frequencies.csv allele_freq_by_infection.csv
-    """
-}
-
-process GENOTYPE_FREQUENCY {
-    tag "genotype_frequency"
-    conda "${projectDir}/envs/r.yml"
-    publishDir "${params.outdir}/population/frequencies", mode: 'copy'
-
-    input:
-    path geno_meta_rds
-
-    output:
-    path "genotype_frequencies.csv"
-    path "genotype_freq_by_infection.csv"
-
-    script:
-    """
-    07_genotype_frequency.R ${geno_meta_rds} genotype_frequencies.csv genotype_freq_by_infection.csv
+    07_nucleotide_frequency.R ${consensus_meta_rds} nucleotide_frequencies.csv nucleotide_freq_by_infection.csv
     """
 }
 
@@ -62,18 +44,16 @@ process ASSOCIATION_TESTS {
     publishDir "${params.outdir}/population/association", mode: 'copy'
 
     input:
-    path geno_meta_rds
+    path consensus_meta_rds
 
     output:
-    path "fisher_infection_vs_allele.csv",   emit: allele_fisher_csv
-    path "fisher_infection_vs_genotype.csv"
+    path "fisher_infection_vs_nucleotide.csv", emit: nucleotide_fisher_csv
     path "effect_size_top_variants.csv"
 
     script:
     """
-    08_association_tests.R ${geno_meta_rds} \\
-        fisher_infection_vs_allele.csv \\
-        fisher_infection_vs_genotype.csv \\
+    08_nucleotide_association.R ${consensus_meta_rds} \\
+        fisher_infection_vs_nucleotide.csv \\
         effect_size_top_variants.csv \\
         ${params.sig_threshold} ${params.top_n}
     """
@@ -105,13 +85,13 @@ process VISUALIZATIONS {
 
     input:
     path catalogue_csv
-    path allele_fisher_csv
+    path nucleotide_fisher_csv
 
     output:
     path "*.png"
 
     script:
     """
-    10_visualizations.R ${catalogue_csv} ${allele_fisher_csv} .
+    10_visualizations.R ${catalogue_csv} ${nucleotide_fisher_csv} .
     """
 }

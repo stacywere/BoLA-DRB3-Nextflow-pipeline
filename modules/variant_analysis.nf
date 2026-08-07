@@ -1,6 +1,6 @@
 // modules/variant_analysis.nf
-// Variable-site detection -> genotype matrix -> QC -> SNP catalogue.
-// Wraps scripts/R 01-04 (see bin/).
+// Variable-site detection -> consensus nucleotide matrix -> QC -> SNP
+// catalogue. 
 
 process VARIABLE_SITES {
     tag "variable_sites"
@@ -19,8 +19,8 @@ process VARIABLE_SITES {
     """
 }
 
-process GENOTYPE_MATRIX {
-    tag "genotype_matrix"
+process CONSENSUS_MATRIX {
+    tag "consensus_matrix"
     conda "${projectDir}/envs/r.yml"
     publishDir "${params.outdir}/variants", mode: 'copy'
 
@@ -29,14 +29,14 @@ process GENOTYPE_MATRIX {
     path variable_positions
 
     output:
-    path "genotype_matrix.csv", emit: genotype_csv
-    path "genotype_matrix.rds", emit: genotype_rds
-    path "snp_matrix_raw.rds",  emit: snpmat_rds
+    path "consensus_matrix.csv", emit: consensus_csv
+    path "consensus_matrix.rds", emit: consensus_rds
+    path "snp_matrix_raw.rds",   emit: snpmat_rds
 
     script:
     """
-    02_genotype_matrix.R ${aligned_trimmed} ${variable_positions} \\
-        genotype_matrix.csv genotype_matrix.rds snp_matrix_raw.rds
+    02_consensus_matrix.R ${aligned_trimmed} ${variable_positions} \\
+        consensus_matrix.csv consensus_matrix.rds snp_matrix_raw.rds
     """
 }
 
@@ -46,17 +46,17 @@ process SNP_QC {
     publishDir "${params.outdir}/variants", mode: 'copy'
 
     input:
-    path genotype_rds
+    path consensus_rds
 
     output:
-    path "genotype_matrix_qc.csv", emit: qc_csv
-    path "genotype_matrix_qc.rds", emit: qc_rds
-    path "site_qc.csv",            emit: site_qc_csv
+    path "consensus_matrix_qc.csv", emit: qc_csv
+    path "consensus_matrix_qc.rds", emit: qc_rds
+    path "site_qc.csv",             emit: site_qc_csv
 
     script:
     """
-    03_snp_qc.R ${genotype_rds} genotype_matrix_qc.csv genotype_matrix_qc.rds site_qc.csv \\
-        ${params.mac_threshold} ${params.miss_threshold}
+    03_snp_qc.R ${consensus_rds} consensus_matrix_qc.csv consensus_matrix_qc.rds site_qc.csv \\
+        ${params.mnc_threshold} ${params.miss_threshold}
     """
 }
 
