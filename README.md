@@ -158,11 +158,11 @@ BoLA_DRB3_Nextflow/
 │   │   ├── METADATA_MERGE             integrates genotype data with sample
 │   │   │                                metadata
 │   │   │
-│   │   ├── ALLELE_FREQUENCY           calculates allele/nucleotide frequencies
+│   │   ├── NUCLEOTIDE_FREQUENCY        calculates nucleotide frequencies and polymorphism statistics
 │   │   │
-│   │   ├── GENOTYPE_FREQUENCY         calculates observed genotype frequencies
+│   │   |
 │   │   │
-│   │   ├── ASSOCIATION_TESTS          performs MAP case-control association
+│   │   ├── NUCLEOTIDE_ASSOCIATION          performs MAP case-control association
 │   │   │                                analysis using Fisher's exact test
 │   │   │                                with multiple-testing correction
 │   │   │
@@ -219,12 +219,12 @@ BoLA_DRB3_Nextflow/
 │   │
 │   ├── 05_metadata_merge.R             merges variants with sample metadata
 │   │
-│   ├── 06_allele_frequency.R           calculates allele frequencies
+│   |
 │   │
-│   ├── 07_genotype_frequency.R         calculates genotype frequencies
+│   ├── 07_nucleotide_frequency.R         calculates nucleotide frequencies
 │   │
-│   ├── 08_association_tests.R          performs Fisher's exact tests and
-│   │                                  false discovery rate correction
+│   ├── 08_nucleotide_association.R          performs statistical association testing of nucleotide polymorphisms with MAP infection    
+│   │                                   status using Fisher's exact test and multiple-testing correction
 │   │
 │   ├── 09_breed_statistics.R            performs breed-level analyses
 │   │
